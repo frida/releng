@@ -294,7 +294,7 @@ options = [
 [lwip]
 when = "not machine.is_freestanding"
 name = "lwIP"
-version = "207ac8d6fedfae22698c8ed99b426c089c7e6d18"
+version = "a19ea68e864c6813f91f90d3a0334533a54fc465"
 url = "https://github.com/frida-forks/lwip.git"
 options = [
     "-Dipv4=disabled",
