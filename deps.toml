@@ -322,7 +322,7 @@ options = [
 [libgee]
 when = "not machine.is_freestanding"
 name = "libgee"
-version = "69621d2c665b75c1e064abdecd540ef1749615ee"
+version = "a717dd0e2405cfdfb1983a3fdab7165135e2eddf"
 url = "https://github.com/frida-forks/libgee.git"
 options = [
     "-Ddisable-internal-asserts=true",
