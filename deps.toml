@@ -484,7 +484,7 @@ when = """ \
        ) \
        """
 name = "TinyCC"
-version = "f816f1edf4a6e67cda4dc5a46a979f77e0159b38"
+version = "55adf914d8658a90947ad8ddd8a8c31ba3d4198e"
 url = "https://github.com/frida-forks/tinycc.git"
 dependencies = [
     { id = "picolibc", when = "machine.is_freestanding" },
