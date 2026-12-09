@@ -77,6 +77,7 @@ def init_machine_config(machine: MachineSpec,
         "-Wl,-z,relro",
         "-Wl,-z,noexecstack",
         "-Wl,--gc-sections",
+        "-Wl,--build-id=sha1",
     ]
 
     read_envflags = lambda name: shlex.split(environ.get(name, ""))
