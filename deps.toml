@@ -444,15 +444,21 @@ dependencies = [
 
 [cfabric]
 when = """ \
-       (machine.os == 'windows' and machine.arch in {'x86_64', 'arm64'}) \
-       or ( \
-           (machine.is_apple or machine.os in {'linux', 'android'}) \
-           and machine.arch in {'x86_64', 'arm64', 'arm64e', 'arm64eoabi'} \
+       not machine.is_freestanding \
+       and ( \
+           (machine.os == 'windows' and machine.arch in {'x86_64', 'arm64'}) \
+           or ( \
+               (machine.is_apple or machine.os in {'linux', 'android'}) \
+               and machine.arch in {'x86_64', 'arm64', 'arm64e', 'arm64eoabi'} \
+           ) \
        ) \
        """
 name = "CFabric"
-version = "204005aeb1bb34b510df7bd285df884c70308945"
+version = "31ccd8eff641bdc4acd29db6d96a4dc0a1b93097"
 url = "https://github.com/frida-forks/cfabric.git"
+options = [
+    "-Dtests=disabled",
+]
 
 [tinycc]
 when = """ \
@@ -461,11 +467,19 @@ when = """ \
            'arm', 'armbe8', 'armeabi', 'armhf', \
            'arm64', 'arm64e', 'arm64eoabi' \
        } \
-       and not ( \
-           (machine.os == 'windows' and machine.arch in {'x86_64', 'arm64'}) \
-           or ( \
-               (machine.is_apple or machine.os in {'linux', 'android'}) \
-               and machine.arch in {'x86_64', 'arm64', 'arm64e', 'arm64eoabi'} \
+       and ( \
+           machine.is_freestanding \
+           or not ( \
+               ( \
+                   machine.os == 'windows' \
+                   and machine.arch in {'x86_64', 'arm64'} \
+               ) \
+               or ( \
+                   (machine.is_apple or machine.os in {'linux', 'android'}) \
+                   and machine.arch in { \
+                       'x86_64', 'arm64', 'arm64e', 'arm64eoabi' \
+                   } \
+               ) \
            ) \
        ) \
        """
