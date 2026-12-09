@@ -442,6 +442,18 @@ dependencies = [
     { id = "compiler-rt", when = "machine.is_freestanding" },
 ]
 
+[cfabric]
+when = """ \
+       (machine.os == 'windows' and machine.arch in {'x86_64', 'arm64'}) \
+       or ( \
+           (machine.is_apple or machine.os in {'linux', 'android'}) \
+           and machine.arch in {'x86_64', 'arm64', 'arm64e', 'arm64eoabi'} \
+       ) \
+       """
+name = "CFabric"
+version = "204005aeb1bb34b510df7bd285df884c70308945"
+url = "https://github.com/frida-forks/cfabric.git"
+
 [tinycc]
 when = """ \
        machine.arch in { \
@@ -449,6 +461,13 @@ when = """ \
            'arm', 'armbe8', 'armeabi', 'armhf', \
            'arm64', 'arm64e', 'arm64eoabi' \
        } \
+       and not ( \
+           (machine.os == 'windows' and machine.arch in {'x86_64', 'arm64'}) \
+           or ( \
+               (machine.is_apple or machine.os in {'linux', 'android'}) \
+               and machine.arch in {'x86_64', 'arm64', 'arm64e', 'arm64eoabi'} \
+           ) \
+       ) \
        """
 name = "TinyCC"
 version = "34569171b0204e4805d597cc3d6342e49b7784a4"
