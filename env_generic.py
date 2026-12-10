@@ -2,6 +2,7 @@ from collections import OrderedDict
 from configparser import ConfigParser
 import locale
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -57,6 +58,7 @@ def init_machine_config(machine: MachineSpec,
             binaries.update(gcc_binaries)
         except CompilerNotFoundError:
             pass
+    env_flags_unread = cc is not None
 
     diagnostics = None
     if cc is None:
@@ -127,6 +129,7 @@ def init_machine_config(machine: MachineSpec,
         if detected_wrong_toolchain:
             cc = None
             linker_flavor = None
+            env_flags_unread = False
 
     if cc is None:
         if machine.os == "windows":
@@ -298,6 +301,13 @@ def init_machine_config(machine: MachineSpec,
             linker_flags += ["-Wl,--gc-sections"]
         if linker_flavor == "gnu-gold":
             linker_flags += ["-Wl,--icf=all"]
+
+    if env_flags_unread:
+        read_envflags = lambda name: shlex.split(environ.get(name, ""))
+        c_like_flags += read_envflags("CPPFLAGS")
+        linker_flags += read_envflags("LDFLAGS")
+        options["c_args"] += " + " + strv_to_meson(read_envflags("CFLAGS"))
+        options["cpp_args"] += " + " + strv_to_meson(read_envflags("CXXFLAGS"))
 
     constants = config["constants"]
     constants["common_flags"] = strv_to_meson(common_flags)
