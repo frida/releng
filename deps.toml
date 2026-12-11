@@ -512,7 +512,7 @@ when = """ \
        and not machine.is_freestanding \
        """
 name = "V8"
-version = "06b1ee39b12ad29404f4297213bec1a36e47816e"
+version = "8033c1463c4ef5ca91eb4fd75b3255922fd816f6"
 url = "https://github.com/frida-forks/v8.git"
 options = [
     "-Ddebug=false",
