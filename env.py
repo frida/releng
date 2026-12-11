@@ -70,7 +70,8 @@ def generate_machine_configs(build_machine: MachineSpec,
                              call_selected_meson: Callable,
                              default_library: DefaultLibrary,
                              outdir: Path,
-                             apple_min_os: Optional[Dict[str, str]] = None) -> Tuple[MachineConfig, MachineConfig]:
+                             apple_min_os: Optional[Dict[str, str]] = None,
+                             portable: bool = False) -> Tuple[MachineConfig, MachineConfig]:
     is_cross_build = host_machine != build_machine
 
     if is_cross_build:
@@ -88,7 +89,8 @@ def generate_machine_configs(build_machine: MachineSpec,
                                     call_selected_meson,
                                     default_library,
                                     outdir,
-                                    apple_min_os)
+                                    apple_min_os,
+                                    portable)
 
     if is_cross_build:
         host_config = generate_machine_config(host_machine,
@@ -100,7 +102,8 @@ def generate_machine_configs(build_machine: MachineSpec,
                                               call_selected_meson,
                                               default_library,
                                               outdir,
-                                              apple_min_os)
+                                              apple_min_os,
+                                              portable)
     else:
         host_config = build_config
 
@@ -116,7 +119,8 @@ def generate_machine_config(machine: MachineSpec,
                             call_selected_meson: Callable,
                             default_library: DefaultLibrary,
                             outdir: Path,
-                            apple_min_os: Optional[Dict[str, str]] = None) -> MachineConfig:
+                            apple_min_os: Optional[Dict[str, str]] = None,
+                            portable: bool = False) -> MachineConfig:
     config = ConfigParser(dict_type=OrderedDict, interpolation=None)
     config["constants"] = OrderedDict()
     config["binaries"] = OrderedDict()
@@ -157,7 +161,8 @@ def generate_machine_config(machine: MachineSpec,
                              outpath,
                              outenv,
                              outdir,
-                             apple_min_os=apple_min_os)
+                             apple_min_os=apple_min_os,
+                             portable=portable)
 
     if machine.toolchain_is_msvc:
         builtin_options["b_vscrt"] = str_to_meson(machine.config)

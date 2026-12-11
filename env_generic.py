@@ -30,7 +30,8 @@ def init_machine_config(machine: MachineSpec,
                         outpath: List[str],
                         outenv: Dict[str, str],
                         outdir: Path,
-                        apple_min_os: Optional[Dict[str, str]] = None):
+                        apple_min_os: Optional[Dict[str, str]] = None,
+                        portable: bool = False):
     allow_undefined_symbols = machine.os == "freebsd"
 
     options = config["built-in options"]
@@ -290,7 +291,7 @@ def init_machine_config(machine: MachineSpec,
                 linker_flags += ["-Wl,-z,noexecstack"]
             if machine.os not in {"windows", "none"}:
                 linker_flags += ["-Wl,-z,relro"]
-            if sdk_prefix is not None:
+            if portable or sdk_prefix is not None:
                 cxx_link_flags += ["-static-libstdc++"]
 
         if linker_flavor == "apple" and not bare:

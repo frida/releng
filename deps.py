@@ -589,7 +589,8 @@ class Builder:
                                              host_sdk_prefix,
                                              self._call_meson,
                                              self._default_library,
-                                             envdir)
+                                             envdir,
+                                             portable=True)
         self._build_env = self._build_config.make_merged_environment(os.environ)
         self._host_env = self._host_config.make_merged_environment(os.environ)
 

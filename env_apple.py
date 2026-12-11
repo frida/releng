@@ -19,7 +19,8 @@ def init_machine_config(machine: MachineSpec,
                         outpath: List[str],
                         outenv: Dict[str, str],
                         outdir: Path,
-                        apple_min_os: Optional[Dict[str, str]] = None):
+                        apple_min_os: Optional[Dict[str, str]] = None,
+                        portable: bool = False):
     xcenv = {**environ}
     if machine.arch == "arm64eoabi":
         try:
