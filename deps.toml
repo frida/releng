@@ -1,5 +1,5 @@
 [dependencies]
-version = "20261215"
+version = "20261216"
 bootstrap_version = "20250801"
 
 [ninja]
