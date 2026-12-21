@@ -454,7 +454,7 @@ when = """ \
        ) \
        """
 name = "CFabric"
-version = "74cb6537d6a0bc3546d40ddc067dd224d8a6ab41"
+version = "a97cd7f40a1c5e2818ffef1e11af9e2e402c6dfc"
 url = "https://github.com/frida-forks/cfabric.git"
 options = [
     "-Dtests=disabled",
