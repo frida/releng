@@ -118,7 +118,7 @@ options = [
 
 [glib]
 name = "GLib"
-version = "a986c709d2c2e9814b78ad729ab2f35457e60c4b"
+version = "7c2e1974ed059b7d58a6266ffde8098c0fd698f6"
 url = "https://github.com/frida-forks/glib.git"
 options = [
     "-Dcocoa=disabled",
